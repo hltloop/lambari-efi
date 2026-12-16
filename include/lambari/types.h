@@ -1,0 +1,39 @@
+#ifndef LAMBARI_TYPES_H
+#define LAMBARI_TYPES_H
+
+#include <stdint.h>
+
+typedef uint8_t BOOLEAN;
+_Static_assert(sizeof(BOOLEAN) == 1, "Invalid BOOLEAN");
+
+typedef uint8_t   UINT8;
+typedef uint16_t  UINT16;
+typedef uint32_t  UINT32;
+typedef uint64_t  UINT64;
+typedef uintptr_t UINTN;
+
+_Static_assert(sizeof(UINT8)  == 1,              "Invalid UINT8");
+_Static_assert(sizeof(UINT16) == 2,              "Invalid UINT16");
+_Static_assert(sizeof(UINT32) == 4,              "Invalid UINT32");
+_Static_assert(sizeof(UINT64) == 8,              "Invalid UINT64");
+_Static_assert(sizeof(UINTN)  == sizeof(void *), "Invalid UINTN");
+
+typedef int8_t   INT8;
+typedef int16_t  INT16;
+typedef int32_t  INT32;
+typedef int64_t  INT64;
+typedef intptr_t INTN;
+
+_Static_assert(sizeof(INT8)  == 1,              "Invalid INT8");
+_Static_assert(sizeof(INT16) == 2,              "Invalid INT16");
+_Static_assert(sizeof(INT32) == 4,              "Invalid INT32");
+_Static_assert(sizeof(INT64) == 8,              "Invalid INT64");
+_Static_assert(sizeof(INTN)  == sizeof(void *), "Invalid INTN");
+
+typedef uint16_t CHAR16;
+
+_Static_assert(sizeof(CHAR16) == 2, "Invalid CHAR16");
+
+typedef UINTN EFI_STATUS;
+
+#endif
