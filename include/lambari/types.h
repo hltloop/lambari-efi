@@ -3,6 +3,8 @@
 
 #include <stdint.h>
 
+#define EFIAPI __attribute__((ms_abi))
+
 typedef uint8_t BOOLEAN;
 _Static_assert(sizeof(BOOLEAN) == 1, "Invalid BOOLEAN");
 
@@ -35,5 +37,9 @@ typedef uint16_t CHAR16;
 _Static_assert(sizeof(CHAR16) == 2, "Invalid CHAR16");
 
 typedef UINTN EFI_STATUS;
+
+typedef void *EFI_HANDLE;
+
+_Static_assert(sizeof(EFI_HANDLE) == sizeof(void *), "Invalid EFI_HANDLE");
 
 #endif
