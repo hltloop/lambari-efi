@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #define EFIAPI __attribute__((ms_abi))
+#define EFI_SUCCESS 0
 
 typedef uint8_t BOOLEAN;
 _Static_assert(sizeof(BOOLEAN) == 1, "Invalid BOOLEAN");
