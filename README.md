@@ -1,5 +1,8 @@
 # lambari-efi
 
+> WARNING:
+> **Work in Progress(WIP):** This is still a project under development.
+
 ## Description
 
 Minimal and dependency-free UEFI headers for C.
