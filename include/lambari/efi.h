@@ -2,92 +2,14 @@
 #define LAMBARI_EFI_H
 
 #include <lambari/types.h>
+#include <lambari/table_header.h>
+#include <lambari/system_table.h>
+#include <lambari/boot_services.h>
 
-typedef struct {
-	UINT64 Signature;
-	UINT32 Revision;
-	UINT32 HeaderSize;
-	UINT32 CRC32;
-	UINT32 Reserved;
-} EFI_TABLE_HEADER;
-
-_Static_assert(sizeof(EFI_TABLE_HEADER) == 24, "Invalid EFI_TABLE_HEADER");
-
-/* EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL */
-
-typedef struct EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL;
-
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_RESET) (EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *This, BOOLEAN ExtendedVerification);
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_STRING) (EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *This, CHAR16 *String);
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_TEST_STRING) (EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *This, CHAR16 *String);
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_QUERY_MODE) (EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *This, UINTN ModeNumber, UINTN *Columns, UINTN *Rows);
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_SET_MODE) (EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *This, UINTN ModeNumber);
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_SET_ATTRIBUTE) (EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *This, UINTN Attribute);
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_CLEAR_SCREEN) (EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *This);
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_SET_CURSOR_POSITION) (EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *This, UINTN Column, UINTN Row);
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_ENABLE_CURSOR) (EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *This, BOOLEAN Visible);
-typedef struct {
-	INT32 MaxMode;
-	INT32 Mode;
-	INT32 Attribute;
-	INT32 CursorColumn;
-	INT32 CursorRow;
-	BOOLEAN CursorVisible;
-} SIMPLE_TEXT_OUTPUT_MODE;
-
-struct EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL {
-	EFI_TEXT_RESET               Reset;
-	EFI_TEXT_STRING              OutputString;
-	EFI_TEXT_TEST_STRING         TestString;
-	EFI_TEXT_QUERY_MODE          QueryMode;
-	EFI_TEXT_SET_MODE            SetMode;
-	EFI_TEXT_SET_ATTRIBUTE       SetAttribute;
-	EFI_TEXT_CLEAR_SCREEN        ClearScreen;
-	EFI_TEXT_SET_CURSOR_POSITION SetCursorPosition;
-	EFI_TEXT_ENABLE_CURSOR       EnableCursor;
-	SIMPLE_TEXT_OUTPUT_MODE      *Mode;
-};
-
-/* EFI_SIMPLE_TEXT_INPUT_PROTOCOL */
-
-typedef struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL EFI_SIMPLE_TEXT_INPUT_PROTOCOL;
-
-typedef struct {
-	UINT16 ScanCode;
-	CHAR16 UnicodeChar;
-} EFI_INPUT_KEY;
-
-typedef EFI_STATUS (EFIAPI *EFI_INPUT_RESET) (EFI_SIMPLE_TEXT_INPUT_PROTOCOL *This, BOOLEAN ExtendedVerification);
-typedef EFI_STATUS (EFIAPI *EFI_INPUT_READ_KEY) (EFI_SIMPLE_TEXT_INPUT_PROTOCOL *This, EFI_INPUT_KEY *Key);
-typedef void *EFI_EVENT;
-
-struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL {
-	EFI_INPUT_RESET Reset;
-	EFI_INPUT_READ_KEY ReadKeyStroke;
-	EFI_EVENT WaitForKey;
-};
-
-/* EFI_SYSTEM_TABLE */
-
-typedef struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL EFI_SIMPLE_TEXT_INPUT_PROTOCOL;
-typedef struct EFI_RUNTIME_SERVICES EFI_RUNTIME_SERVICES;
-typedef struct EFI_BOOT_SERVICES    EFI_BOOT_SERVICES;
-typedef struct EFI_CONFIGURATION_TABLE EFI_CONFIGURATION_TABLE;
-
-typedef struct {
-	EFI_TABLE_HEADER                Hdr;
-	CHAR16                          *FirmwareVendor;
-	UINT32                          FirmwareRevision;
-	EFI_HANDLE                      ConsoleInHandle;
-	EFI_SIMPLE_TEXT_INPUT_PROTOCOL  *ConIn;
-	EFI_HANDLE                      ConsoleOutHandle;
-	EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *ConOut;
-	EFI_HANDLE                      StandardErrorHandle;
-	EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL *StdErr;
-	EFI_RUNTIME_SERVICES            *RuntimeServices;
-	EFI_BOOT_SERVICES               *BootServices;
-	UINTN                           NumberOfTableEntries;
-	EFI_CONFIGURATION_TABLE         *ConfigurationTable;
-} EFI_SYSTEM_TABLE;
+#include <lambari/protocol/file.h>
+#include <lambari/protocol/loaded_image.h>
+#include <lambari/protocol/simple_file_system.h>
+#include <lambari/protocol/simple_text_input.h>
+#include <lambari/protocol/simple_text_output.h>
 
 #endif
