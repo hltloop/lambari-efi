@@ -43,4 +43,33 @@ typedef void *EFI_HANDLE;
 
 _Static_assert(sizeof(EFI_HANDLE) == sizeof(void *), "Invalid EFI_HANDLE");
 
+typedef struct {
+	UINT32 TimeLow;
+	UINT16 TimeMid;
+	UINT16 TimeHighAndVersion;
+	UINT8  Data4[8];
+} EFI_GUID;
+
+_Static_assert(sizeof(EFI_GUID) == 16, "Invalid EFI_GUID");
+
+typedef enum EFI_MEMORY_TYPE {
+	EfiReservedMemoryType,
+	EfiLoaderCode,
+	EfiLoaderData,
+	EfiBootServicesCode,
+	EfiBootServicesData,
+	EfiRuntimeServicesCode,
+	EfiRuntimeServicesData,
+	EfiConventionalMemory,
+	EfiUnusableMemory,
+	EfiACPIReclaimMemory,
+	EfiACPIMemoryNVS,
+	EfiMemoryMappedIO,
+	EfiMemoryMappedIOPortSpace,
+	EfiPalCode,
+	EfiPersistentMemory,
+	EfiUnacceptedMemoryType,
+	EfiMaxMemoryType
+} EFI_MEMORY_TYPE;
+
 #endif
