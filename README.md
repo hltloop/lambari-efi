@@ -1,7 +1,6 @@
 # lambari-efi
 
-> WARNING:
-> **Work in Progress(WIP):** This is still a project under development.
+> **Work in Progress (WIP):** This is still a project under development.
 
 ## Description
 
