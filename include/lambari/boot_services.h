@@ -45,14 +45,17 @@ typedef void *EFI_COPY_MEM;
 typedef void *EFI_SET_MEM;
 typedef void *EFI_CREATE_EVENT_EX;
 
-/* WIP */
+typedef struct EFI_DEVICE_PATH_PROTOCOL EFI_DEVICE_PATH_PROTOCOL;
 
-typedef void *EFI_ALLOCATE_POOL;
-typedef void *EFI_FREE_POOL;
-typedef void *EFI_IMAGE_LOAD;
-typedef void *EFI_IMAGE_START;
-
+typedef EFI_STATUS (EFIAPI *EFI_ALLOCATE_POOL) (EFI_MEMORY_TYPE PoolType, UINTN Size, void **Buffer);
+typedef EFI_STATUS (EFIAPI *EFI_FREE_POOL) (void *Buffer);
+typedef EFI_STATUS (EFIAPI *EFI_IMAGE_LOAD) (BOOLEAN BootPolicy, EFI_HANDLE ParentImageHandle, EFI_DEVICE_PATH_PROTOCOL *DevicePath, void *SourceBuffer, UINTN SourceSize, EFI_HANDLE *ImageHandle);
+typedef EFI_STATUS (EFIAPI *EFI_IMAGE_START) (EFI_HANDLE ImageHandle, UINTN *ExitDataSize, CHAR16 **ExitData);
 typedef EFI_STATUS (EFIAPI *EFI_HANDLE_PROTOCOL) (EFI_HANDLE Handle, EFI_GUID *Protocol, void **Interface);
+
+typedef EFI_STATUS (EFIAPI *EFI_IMAGE_LOAD) (BOOLEAN BootPolicy, EFI_HANDLE ParentImageHandle, EFI_DEVICE_PATH_PROTOCOL *DevicePath, void *SourceBuffer, UINTN SourceSize, EFI_HANDLE *ImageHandle
+);
+typedef EFI_STATUS (EFIAPI *EFI_IMAGE_START) (EFI_HANDLE ImageHandle, UINTN *ExitDataSize, CHAR16 **ExitData);
 
 typedef struct EFI_BOOT_SERVICES {
 	EFI_TABLE_HEADER Hdr;
@@ -93,7 +96,7 @@ typedef struct EFI_BOOT_SERVICES {
 	
 	/* Image Services */
 	
-	EFI_IMAGE_UNLOAD LoadImage;
+	EFI_IMAGE_LOAD LoadImage;
 	EFI_IMAGE_START StartImage;
 	EFI_EXIT Exit;
 	EFI_IMAGE_UNLOAD UnloadImage;
